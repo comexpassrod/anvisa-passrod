@@ -198,7 +198,8 @@ tr[style*="none"]{display:none}
 <h2>Revalidações a acompanhar <span class="cnt" id="cnt-reval">174</span></h2>
 <div class="desc">6 com janela aberta · 168 com janela futura · exibindo as 10 primeiras</div>
 <table id="tb-reval" data-limite="10"><thead><tr><th>Registro</th><th>Produto</th><th style="text-align:center">Classe</th>
-<th style="text-align:center">Vence em</th><th style="text-align:center">Janela abre</th><th style="text-align:center">Janela fecha</th></tr></thead>
+<th style="text-align:center">Vence em</th><th style="text-align:center">Janela abre</th><th style="text-align:center">Janela fecha</th>
+<th>Observação</th></tr></thead>
 <tbody></tbody></table>
 <button class="mais" type="button" data-alvo="tb-reval" data-total="174">Ver as 174 revalidações</button>
 </div>
@@ -280,12 +281,22 @@ Data de carga informada pela ANVISA (campo DT_CARGA_ETL): 06/12/2026 · Dashboar
     } else {
       tr.setAttribute('data-texto', norm((cels[0]||'')+' '+(cels[1]||'')));
     }
+    if(id==='tb-reval'){
+      tr.setAttribute('data-obs', norm(cels[6]||''));
+    }
     cels.forEach(function(txt, i){
       var td=document.createElement('td');
       if(i===0) td.className='reg';
       else if(i>=2) td.className='num';
       var p=/^(I|II|III|IV)$/.test(txt)?'p-'+txt.toLowerCase():null;
       if(txt==='Indeterminada'||txt==='SIM') p='p-ok';
+      // coluna Observacao (7a celula da tabela de revalidacoes)
+      if(id==='tb-reval' && i===6){
+        var no=norm(txt);
+        if(no.indexOf('nao ira renovar')>=0) p='p-no';
+        else if(no.indexOf('ira renovar')>=0) p='p-ok';
+        else p='p-warn';
+      }
       if(p){
         var sp=document.createElement('span');
         sp.className='pill '+p; sp.textContent=txt; td.appendChild(sp);
